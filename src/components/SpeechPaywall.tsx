@@ -274,7 +274,7 @@ const SpeechPaywall = ({ speech, speechId, accessToken, speechType, speechTitle,
         <div className="max-w-md mx-auto mb-12 text-center">
           <p className="font-display text-4xl font-bold text-foreground">{price}</p>
           <p className="font-body text-sm text-muted-foreground mt-1 mb-4">
-            {say("Your full speech + my rehearsal coach · One payment · Yours to keep")}
+            {say("Your full speech + my rehearsal coach · One payment · Yours to keep forever")}
           </p>
           <button
             onClick={() => handlePurchase("basic")}
@@ -287,33 +287,51 @@ const SpeechPaywall = ({ speech, speechId, accessToken, speechType, speechTitle,
             <Shield className="w-4 h-4 text-accent" />
             Love it or your money back
           </p>
-          <button
-            onClick={() => handlePurchase("speech")}
-            disabled={loadingPurchase}
-            className="block mx-auto mt-3 font-body text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
-          >
-            {say("Or just the speech, without the coach, for ")}{pricing.speech.price}
-          </button>
 
-          {/* What it saves you, then the trust signals people look for before paying */}
-          <ul className="mt-6 space-y-2.5 text-left">
-            {[
-              isVows
-                ? ["Skip the blank page", "Your vows done tonight, not after weeks of putting it off"]
-                : ["Skip the blank page", "Done in minutes, not evenings of staring at a screen"],
-              ["Written my way", "The method I use for my bespoke clients, since 2012"],
-              ["Unlimited changes", isVows ? "New versions and edits until they sound like you" : "New versions and edits until it sounds like you"],
-              ["Love it or your money back", "Email me and I'll refund you in full"],
-            ].map(([title, sub]) => (
-              <li key={title} className="flex items-start gap-2.5">
-                <Check className="w-4 h-4 mt-1 shrink-0 text-accent" />
-                <span className="font-body text-sm">
-                  <span className="font-semibold text-foreground">{title}</span>
-                  <span className="block text-muted-foreground">{sub}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          {/* Everything they get, made big: this is what the $39 buys */}
+          <div className="mt-7 rounded-2xl border-2 border-accent/30 bg-accent/5 p-5 text-left">
+            <p className="font-display text-xl font-bold text-foreground text-center mb-4">
+              Everything you get for {price}
+            </p>
+            <ul className="space-y-4">
+              {(isVows
+                ? [
+                    ["Your vows, done tonight", "Written from your own story in minutes. No more weeks of putting it off or staring at a blank page."],
+                    ["Unlimited new versions", "Warmer, shorter, more playful. Ask as many times as you like and keep every version."],
+                    ["Change any line yourself", "Your own suite to add a memory or rework a promise until it sounds exactly like you."],
+                    ["My rehearsal coach", "Practise out loud on my autocue, marked up with where to pause and breathe. I'll coach your pace so your voice doesn't go."],
+                    ["My method, since 2012", "The same approach I use for my bespoke clients. 4.9/5 from 421 verified reviews."],
+                    ["Love them or your money back", "Not happy? Email me and I'll refund you in full."],
+                  ]
+                : [
+                    ["Your speech, done tonight", "Written from your own stories in minutes, not evenings of staring at a blank page."],
+                    ["Unlimited new versions", "Funnier, shorter, warmer. Ask as many times as you like and keep every version."],
+                    ["Change any line yourself", "Your own speech suite to add a joke, cut a story or tweak a line. It's saved for you."],
+                    ["My rehearsal coach", "Practise out loud on my autocue, marked up with pauses and where to wait for the laugh. I'll coach your timing and delivery."],
+                    ["Know exactly how it will go", "A timing breakdown and delivery guide, so you stand up knowing you've nailed it."],
+                    ["My method, since 2012", "The same approach I use for my bespoke clients. 4.9/5 from 421 verified reviews."],
+                    ["Love it or your money back", "Not happy? Email me and I'll refund you in full."],
+                  ]
+              ).map(([title, sub]) => (
+                <li key={title} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                    <Check className="w-4 h-4" />
+                  </span>
+                  <span className="font-body">
+                    <span className="block text-base font-semibold text-foreground">{title}</span>
+                    <span className="block text-sm text-muted-foreground leading-relaxed">{localize(sub)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <button
+              onClick={() => handlePurchase("basic")}
+              disabled={loadingPurchase}
+              className="mt-5 w-full py-4 bg-accent hover:bg-gold-dark text-accent-foreground font-display font-bold text-lg rounded-xl transition-all duration-300"
+            >
+              {isVows ? "Unlock My Vows" : "Unlock My Speech"} — {price}
+            </button>
+          </div>
           <div className="mt-5 flex items-center justify-center gap-1.5 font-body text-xs text-muted-foreground">
             <span className="flex text-accent">
               {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}
@@ -421,7 +439,7 @@ const SpeechPaywall = ({ speech, speechId, accessToken, speechType, speechTitle,
           <div className="rounded-2xl bg-charcoal text-primary-foreground ring-2 ring-accent shadow-2xl shadow-accent/10 p-8 md:p-10">
             <div className="text-center mb-6">
               <span className="font-body text-xs font-semibold tracking-widest uppercase text-accent mb-3 block">
-                {isVows ? "Vows + Coach · Most popular" : "Speech + Coach · Most popular"}
+                {isVows ? "Vows + Coach · Everything included" : "Speech + Coach · Everything included"}
               </span>
               <div className="flex items-center justify-center my-4">
                 <span className="font-display text-5xl md:text-6xl font-bold text-accent">
@@ -459,17 +477,6 @@ const SpeechPaywall = ({ speech, speechId, accessToken, speechType, speechTitle,
             <PayReassurance thing={isVows ? "vows" : "speech"} dark className="mt-5" />
           </div>
 
-          {/* The cheaper option, kept small so there's one clear choice */}
-          <p className="mt-4 text-center font-body text-sm text-muted-foreground">
-            <button
-              onClick={() => handlePurchase("speech")}
-              disabled={loadingPurchase}
-              className="underline underline-offset-4 hover:text-foreground"
-            >
-              {say("Or just the speech for ")}{pricing.speech.price}
-            </button>
-            {localize(" (no rehearsal coach; you can add it later for ")}{pricing.upgrade.price}).
-          </p>
         </motion.div>
 
         {/* Trust strip */}
